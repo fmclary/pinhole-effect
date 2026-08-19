@@ -19,7 +19,6 @@ from scipy import stats
 
 from pinhole_effect import (
     BimodalThickness,
-    Distributions,
     Experiment,
     FullSampleExperiment,
     Sample,

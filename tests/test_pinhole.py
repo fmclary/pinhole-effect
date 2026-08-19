@@ -18,6 +18,8 @@ import pytest
 from scipy import stats
 
 from pinhole_effect import (
+    BimodalThickness,
+    Distributions,
     Experiment,
     FullSampleExperiment,
     Sample,
@@ -408,3 +410,39 @@ class TestPlotting:
         fig, _ax = e.compare_spectra(absorbance=True)
         assert fig is not None
         plt.close(fig)
+
+
+# ======================================================================
+# Distributions
+# ======================================================================
+
+def test_two_point_run_converges_to_analytic():
+    """The two-point thickness law has a closed-form mean transmission,
+    <T>(E) = x*exp(-mu*t_avg/x) + (1-x), so run() must converge to it.
+
+    Also checks that the Monte Carlo error shrinks with more rays (~1/sqrt(N)).
+    """
+
+    x, t_avg = 0.7, 1
+    E = np.linspace(8900.0, 9100.0, 401)
+    mu = 1.0 + 3.0 / (1.0 + np.exp(-(E - 8979.0) / 2.0))
+    sample = Sample("Cu", "K", pd.DataFrame({0: E, 1: mu}),
+                    thickness_pdf=BimodalThickness(fraction=x, t_avg=t_avg))
+    source = Source(8979.0, 1e-4)
+
+    def max_error(n_rays, seed):
+        exp = Experiment(source, sample, None, n_rays, rng=seed)
+        analytic = x * np.exp(-exp._mu_grid * (t_avg/x)) + (1.0 - x)
+        return float(np.max(np.abs(exp.run() - analytic)))
+
+    # 1) A large run lands very close to the exact answer.
+    assert max_error(200_000, seed=1) < 5e-3
+
+    # 2) Error decreases with more rays. Average several seeds per N so the
+    #    comparison isn't dominated by the luck of a single draw.
+    def mean_error(n_rays):
+        return np.mean([max_error(n_rays, seed=s) for s in range(5)])
+
+    err_small = mean_error(2_000)
+    err_large = mean_error(50_000)
+    assert err_large < err_small

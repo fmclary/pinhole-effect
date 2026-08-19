@@ -19,12 +19,16 @@ Experiment
     (n_rays > 1).
 SingleRayExperiment, FullSampleExperiment
     The two concrete experiment types (usually obtained via Experiment).
+Distributions
+    Container for special-case probability distributions that fall outside 
+    the continuous `scipy.stats` distributions and must be defined as their 
+    own classes to use the full functionality of this package.
 
 Example
 -------
 >>> import numpy as np, pandas as pd
 >>> from scipy import stats
->>> from pinhole_effect import Source, Sample, Experiment
+>>> from pinhole_effect import Source, Sample, Experiment, Distributions
 >>> E = np.linspace(8900, 9100, 401)
 >>> mu = 1.0 + 3.0 / (1 + np.exp(-(E - 8979) / 2.0))
 >>> sample = Sample("Cu", "K", pd.DataFrame({0: E, 1: mu}),
@@ -38,6 +42,7 @@ from __future__ import annotations
 
 from importlib.metadata import PackageNotFoundError, version
 
+from .distributions import BimodalThickness
 from .experiment import Experiment, FullSampleExperiment, SingleRayExperiment
 from .sample import Sample
 from .source import Source
@@ -50,6 +55,7 @@ except PackageNotFoundError:
     __version__ = "0.0.0"
 
 __all__ = [
+    'BimodalThickness',
     "Experiment",
     "FullSampleExperiment",
     "Sample",

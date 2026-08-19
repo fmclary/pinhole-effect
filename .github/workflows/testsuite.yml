@@ -42,7 +42,7 @@ jobs:
           fi
 
       - name: Install
-        run: pip install --no-deps .
+        run: pip install --no-deps -e .
 
       - name: Lint with Ruff
         run : ruff check

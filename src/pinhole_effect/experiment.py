@@ -72,17 +72,10 @@ _MAX_BLOCK_ELEMENTS = 4_000_000
 _HOUSE_FONT = "Times New Roman"
  
 _HOUSE_STYLE = {
-    "axes.labelsize": 20,
-    "axes.titlesize": 25,
     "xtick.direction": "in",
     "ytick.direction": "in",
-    "xtick.labelsize": 15,
-    "ytick.labelsize": 15,
-    "lines.linewidth": 2,
-    "legend.fontsize": 25,
     "legend.loc": "upper left",
     "legend.fancybox": True,
-    "figure.figsize": (10, 6),
 }
  
  

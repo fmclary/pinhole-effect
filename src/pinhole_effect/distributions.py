@@ -1,4 +1,4 @@
-"""A bimodal (pinhole) thickness distribution for pinhole-effect sims.
+'''A bimodal thickness distribution for pinhole-effect sims.
 
 A ray either passes through the full material thickness `t_full` (with
 probability `fraction`, the material-filled fraction x) or through empty
@@ -15,7 +15,7 @@ When creating an instance of the BimodalThickness class, the user inputs
 the average thickness, since this is most consistent with the information 
 one has after performing a real experiment. The initialization calculates 
 `t_full` from `t_avg` and `fraction`.
-"""
+'''
 import numpy as np
 
 
@@ -36,9 +36,9 @@ class BimodalThickness:
         draw = np.where(u < self.fraction, self.t_full, 0.0)
         return float(draw) if size is None else draw
 
-    #def mean(self):
-    #    """Expected thickness <t> = x * t_full."""
-    #    return self.fraction * self.t_full
+    def mean(self):
+        """Expected thickness <t> = fraction * t_full = t_avg."""
+        return self.fraction * self.t_full
 
     def pdf(self, t):
         """Present for interface compatibility; a two-point law has no
